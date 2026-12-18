@@ -1,0 +1,202 @@
+{
+  "meta": {
+    "alpha": 0.05,
+    "power_target": 0.8,
+    "planning_baseline": 0.89,
+    "note": "All values computed by scripts/run_analysis.py from data/ with src/evalstats. Paired power is exact enumeration for the exact McNemar test. Unpaired figures use the standard two-proportion normal approximation and are labelled as approximations. Paired MDE holds the discordance rate q fixed; null entries mean even the most favourable split at that q cannot reach 80% power at that n."
+  },
+  "swapproof_swap": {
+    "n": 240,
+    "pass_rate_a": 0.8833333333333333,
+    "pass_rate_b": 0.9166666666666666,
+    "delta": 0.033333333333333326,
+    "improvements_b_only": 24,
+    "regressions_a_only": 16,
+    "discordance_rate": 0.16666666666666666,
+    "mcnemar_exact_p": 0.26818725105476915,
+    "bootstrap_ci_95": [
+      -0.01666666666666672,
+      0.08343749999999851
+    ],
+    "systems": "SwapProof frozen swap: open_tuned (A) vs open_b_tuned (B), same 240 questions",
+    "q_measured": 0.16666666666666666
+  },
+  "checkpoint_calibration": {
+    "n": 36,
+    "pass_rate_a": 0.3055555555555556,
+    "pass_rate_b": 0.3055555555555556,
+    "delta": 0.0,
+    "improvements_b_only": 1,
+    "regressions_a_only": 1,
+    "discordance_rate": 0.05555555555555555,
+    "mcnemar_exact_p": 1.0,
+    "bootstrap_ci_95": [
+      -0.08333333333333331,
+      0.08333333333333331
+    ],
+    "pairing": "Checkpoint Eval calibration: deterministic detector flag (A) vs frozen human rating (B), 36 scenarios",
+    "agreement_rate": 0.9444444444444444,
+    "cohens_kappa": 0.869090909090909
+  },
+  "suites": {
+    "checkpoint_eval_48": {
+      "n": 48,
+      "unpaired_mde_pp": 17.89,
+      "unpaired_note": "per-arm n equals the suite size; an unpaired design needs 2n cases total",
+      "paired_mde_pp_by_q": {
+        "q=0.05": null,
+        "q=0.10": null,
+        "q=0.15": null
+      },
+      "ci_half_width_pp_at_baseline": 8.85,
+      "idealised_mde_pp": 15.97,
+      "idealised_power_at_delta": {
+        "delta=0.10": 0.3469,
+        "delta=0.15": 0.7456,
+        "delta=0.20": 0.9379
+      },
+      "measured_q_anchor": {
+        "q": 0.05555555555555555,
+        "source": "checkpoint calibration corpus (detector vs human pairing, n=36)",
+        "paired_mde_pp_at_this_q_for_n48": null
+      }
+    },
+    "swapproof_240": {
+      "n": 240,
+      "unpaired_mde_pp": 8.0,
+      "unpaired_note": "per-arm n equals the suite size; an unpaired design needs 2n cases total",
+      "paired_mde_pp_by_q": {
+        "q=0.05": 4.08,
+        "q=0.10": 5.89,
+        "q=0.15": 7.23,
+        "q=0.1667 (measured)": 7.6
+      },
+      "ci_half_width_pp_at_baseline": 3.96
+    },
+    "verizon_scale_500": {
+      "n": 500,
+      "unpaired_mde_pp": 5.54,
+      "unpaired_note": "per-arm n equals the suite size; an unpaired design needs 2n cases total",
+      "paired_mde_pp_by_q": {
+        "q=0.05": 2.89,
+        "q=0.10": 4.07,
+        "q=0.15": 4.99
+      },
+      "ci_half_width_pp_at_baseline": 2.74,
+      "paired_data_status": "No per-case data exists in this repo for the 500-question suite and none was reconstructed. Paired figures for n=500 are scenario ranges only."
+    }
+  },
+  "required_n": {
+    "paired": {
+      "delta=0.02": {
+        "q=0.05": 1035,
+        "q=0.10": 2043,
+        "q=0.15": 3028
+      },
+      "delta=0.03": {
+        "q=0.05": 463,
+        "q=0.10": 920,
+        "q=0.15": 1362
+      },
+      "delta=0.05": {
+        "q=0.05": 157,
+        "q=0.10": 337,
+        "q=0.15": 498
+      },
+      "delta=0.10": {
+        "q=0.05": null,
+        "q=0.10": 78,
+        "q=0.15": 122
+      }
+    },
+    "unpaired_per_arm": {
+      "delta=0.02": 3843,
+      "delta=0.03": 1708,
+      "delta=0.05": 615,
+      "delta=0.10": 154
+    }
+  },
+  "verizon_illustrative": {
+    "observed_delta_pp": 17.0,
+    "source": "Published aggregate for the 500-question suite: 72% to 89% correct-and-source-supported answers",
+    "unpaired_mde_pp_at_n500": 5.54,
+    "ratio_observed_to_mde": 3.07,
+    "framing": "Illustrative planning comparison only: the observed 17-point move is about this many times the forward-looking minimum detectable effect of a 500-case suite. Retrospective power does not establish that the improvement was statistically significant; the per-case paired outcomes needed for that test are not available and were not reconstructed."
+  },
+  "validation_alternate_path": [
+    {
+      "n": 240,
+      "p10": 0.09,
+      "p01": 0.03,
+      "power_exact_enumeration": 0.7243,
+      "power_monte_carlo": 0.7262,
+      "abs_diff": 0.0019
+    },
+    {
+      "n": 48,
+      "p10": 0.15,
+      "p01": 0.0,
+      "power_exact_enumeration": 0.7456,
+      "power_monte_carlo": 0.7473,
+      "abs_diff": 0.0017
+    },
+    {
+      "n": 500,
+      "p10": 0.075,
+      "p01": 0.025,
+      "power_exact_enumeration": 0.9413,
+      "power_monte_carlo": 0.9403,
+      "abs_diff": 0.001
+    }
+  ],
+  "validation_synthetic_detection": [
+    {
+      "config": "n=240, q=0.12, true delta +6pp",
+      "predicted_power": 0.7243,
+      "empirical_rejection_rate": 0.702,
+      "reps": 1000
+    },
+    {
+      "config": "n=500, q=0.10, true delta +5pp",
+      "predicted_power": 0.9413,
+      "empirical_rejection_rate": 0.95,
+      "reps": 1000
+    }
+  ],
+  "decision_rule_validation": {
+    "true_delta_+0.06": {
+      "ship": 0.7325,
+      "hold": 0.0,
+      "insufficient-evidence": 0.2675
+    },
+    "true_delta_0.00": {
+      "ship": 0.0075,
+      "hold": 0.01,
+      "insufficient-evidence": 0.9825
+    },
+    "true_delta_-0.06": {
+      "ship": 0.0,
+      "hold": 0.7325,
+      "insufficient-evidence": 0.2675
+    }
+  },
+  "decision_rule_on_swapproof_swap": {
+    "decision": "insufficient-evidence",
+    "reason": "underpowered-for-mid",
+    "n": 240,
+    "mid": 0.05,
+    "alpha": 0.05,
+    "delta_hat": 0.033333333333333326,
+    "improvements_b_only": 24,
+    "regressions_a_only": 16,
+    "discordance_rate": 0.16666666666666666,
+    "mcnemar_exact_p": 0.26818725105476915,
+    "bootstrap_ci_95": [
+      -0.01666666666666672,
+      0.08343749999999851
+    ],
+    "power_at_mid": 0.4187385267518436,
+    "power_basis_q": 0.16666666666666666,
+    "powered_for_mid": false
+  }
+}

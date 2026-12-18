@@ -1,0 +1,41 @@
+{
+  "sources": {
+    "swapproof_eval_set": {
+      "file": "data/eval_set.json",
+      "sha256": "662e2089932ee5aa29ed44536b9b12232970bfc7686fcab50a559f2c1a5c7e24",
+      "repo": "github.com/Mandy8639/swapproof"
+    },
+    "swapproof_answers_open_tuned": {
+      "file": "answers/open_tuned.json",
+      "sha256": "d9825c5e3d493a26ded41e3cddb802ad6cdd2cd335d0062b90ddd76545254d29",
+      "repo": "github.com/Mandy8639/swapproof"
+    },
+    "swapproof_answers_open_b_tuned": {
+      "file": "answers/open_b_tuned.json",
+      "sha256": "21c02cff229a2506da18e1a8eb5f51bfaa35142295d3e3e279fa9b9b9ca53484",
+      "repo": "github.com/Mandy8639/swapproof"
+    },
+    "checkpoint_calibration": {
+      "file": "docs/snapshot/calibration.json",
+      "sha256": "81ab9da24e5950ba176310e53b7562dcdb6f3ecc11a21ce6bc64d94ee22ecf43",
+      "repo": "github.com/Mandy8639/checkpoint-eval-agent"
+    }
+  },
+  "cross_checks": [
+    {
+      "system": "open_tuned",
+      "correctness_mine": 0.863636,
+      "correctness_published": 0.863636,
+      "verdict_accuracy_mine": 0.861111,
+      "verdict_accuracy_published": 0.861111
+    },
+    {
+      "system": "open_b_tuned",
+      "correctness_mine": 0.901515,
+      "correctness_published": 0.901515,
+      "verdict_accuracy_mine": 0.888889,
+      "verdict_accuracy_published": 0.888889
+    }
+  ],
+  "note": "Derived per-case binary outcomes only. Source answer texts and question texts are not copied into this repo. SwapProof systems are deterministic rule-based simulators over a frozen synthetic benchmark (the source repo's own honesty note); Checkpoint Eval calibration pairs are detector flags vs frozen human ratings."
+}

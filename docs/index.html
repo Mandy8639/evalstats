@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EvalStats - what can an eval suite actually detect?</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+         max-width: 880px; margin: 2rem auto; padding: 0 1rem; line-height: 1.55;
+         color: #1a1a1a; }
+  h1 { font-size: 1.7rem; margin-bottom: 0.2rem; }
+  h2 { font-size: 1.2rem; margin-top: 2rem; border-bottom: 1px solid #ddd; padding-bottom: 0.3rem; }
+  table { border-collapse: collapse; margin: 0.8rem 0; }
+  th, td { border: 1px solid #ccc; padding: 0.35rem 0.7rem; text-align: left; }
+  th { background: #f4f4f4; }
+  .verdict { background: #fdf6e3; border: 1px solid #e0d6a8; padding: 0.8rem 1rem; }
+  .small { color: #555; font-size: 0.92rem; }
+</style>
+</head>
+<body>
+  <h1>EvalStats</h1>
+  <p>Experiment design and power analysis for frozen LLM eval suites.
+  EvalStats answers one question for a suite you already have:
+  <strong>what quality delta can this suite actually detect, at what error
+  rates, and how many cases would a given claim require?</strong>
+  It is a limits-and-sizing tool. It does not certify that a small delta
+  on a small suite means anything, and its most useful output is often
+  "this suite cannot decide that."</p>
+  <p class="small">All figures: two-sided alpha 0.05, target power 80%.
+  Paired power is exact enumeration for the exact McNemar test on
+  discordant cases. Unpaired figures use the standard two-proportion
+  normal approximation (labelled as approximations). Data: the frozen
+  corpora in the repo's data/ folder, extracted from the Checkpoint Eval
+  and SwapProof repos; see the README for provenance and limitations.</p>
+
+  
+    <section>
+      <h2>Checkpoint Eval suite (n = 48)</h2>
+      <p>Unpaired minimum detectable effect (normal approximation, per-arm
+      n = 48, baseline 89%): <strong>17.89 pp</strong>.
+      A single-suite estimate at that baseline carries a 95% CI half-width of
+      8.85 pp.</p>
+      <table>
+        <tr><th>Paired design: discordance rate q</th><th>Minimum detectable effect (pp)</th></tr>
+        <tr><td>q=0.05</td><td>not reachable</td></tr><tr><td>q=0.10</td><td>not reachable</td></tr><tr><td>q=0.15</td><td>not reachable</td></tr>
+      </table>
+      
+      <p>Idealised case (every changed case changes in the improving
+      direction, q = delta): MDE is <strong>15.97 pp</strong>.
+      Power in that best case is only
+      35% for a 10 pp delta and
+      75% for a 15 pp delta.
+      At any realistic discordance rate (5-15%), no delta reaches 80% power
+      at n = 48 at all. This suite is a regression tripwire, not a ship
+      judge, and EvalStats says so with numbers.</p>
+    </section>
+  
+    <section>
+      <h2>SwapProof benchmark (n = 240)</h2>
+      <p>Unpaired minimum detectable effect (normal approximation, per-arm
+      n = 240, baseline 89%): <strong>8.00 pp</strong>.
+      A single-suite estimate at that baseline carries a 95% CI half-width of
+      3.96 pp.</p>
+      <table>
+        <tr><th>Paired design: discordance rate q</th><th>Minimum detectable effect (pp)</th></tr>
+        <tr><td>q=0.05</td><td>4.08</td></tr><tr><td>q=0.10</td><td>5.89</td></tr><tr><td>q=0.15</td><td>7.23</td></tr><tr><td>q=0.1667 (measured)</td><td>7.60</td></tr>
+      </table>
+      
+    </section>
+  
+    <section>
+      <h2>Verizon-scale suite (n = 500)</h2>
+      <p>Unpaired minimum detectable effect (normal approximation, per-arm
+      n = 500, baseline 89%): <strong>5.54 pp</strong>.
+      A single-suite estimate at that baseline carries a 95% CI half-width of
+      2.74 pp.</p>
+      <table>
+        <tr><th>Paired design: discordance rate q</th><th>Minimum detectable effect (pp)</th></tr>
+        <tr><td>q=0.05</td><td>2.89</td></tr><tr><td>q=0.10</td><td>4.07</td></tr><tr><td>q=0.15</td><td>4.99</td></tr>
+      </table>
+      
+    </section>
+
+  <section>
+    <h2>Measured pairs: the SwapProof model swap, tested properly</h2>
+    <p>The SwapProof repo froze a model swap (open_tuned to open_b_tuned)
+    on the same 240 questions, so the per-case paired outcomes exist and
+    the discordance rate is <strong>measured</strong>, not assumed:
+    q = 16.7% (24 improvements, 16 regressions).
+    Pass rates 88.3% to 91.7%,
+    a headline delta of +3.3 pp. The exact McNemar test
+    gives p = 0.268 and the bootstrap 95% CI for the
+    delta is [-1.7, +8.3] pp.</p>
+    <p class="verdict">Decision rule verdict on the swap, with a 5 pp
+    minimum important delta: <strong>insufficient-evidence</strong>
+    (underpowered-for-mid). At the measured discordance, this suite's power to
+    detect a 5 pp delta is only 42%. The +3.3 pp
+    headline is not distinguishable from noise at n = 240. That is the
+    kind of sentence EvalStats exists to produce before a ship call, not
+    after.</p>
+    <p>Second measured pair: Checkpoint Eval's detector-vs-human
+    calibration (36 scenarios). Agreement 94.4%,
+    Cohen's kappa 0.869, discordance
+    5.6%, McNemar p = 1.00:
+    no evidence the detector flags regressions at a different rate than
+    the frozen human ratings, on a sample too small to say much more.</p>
+  </section>
+
+  <section>
+    <h2>What n does a claim require?</h2>
+    <table>
+      <tr><th>Delta to detect</th><th>Paired, q = 5%</th><th>Paired, q = 10%</th>
+      <th>Paired, q = 15%</th><th>Unpaired (normal approx)</th></tr>
+      <tr><td>0.02</td><td>1035</td><td>2043</td><td>3028</td><td>3843 per arm</td></tr><tr><td>0.03</td><td>463</td><td>920</td><td>1362</td><td>1708 per arm</td></tr><tr><td>0.05</td><td>157</td><td>337</td><td>498</td><td>615 per arm</td></tr><tr><td>0.10</td><td>infeasible: delta exceeds q</td><td>78</td><td>122</td><td>154 per arm</td></tr>
+    </table>
+    <p class="small">Paired n is total cases (the same cases run under both
+    systems). Unpaired n is per arm, so double it for total cases. A paired
+    delta can never exceed the discordance rate carrying it.</p>
+  </section>
+
+  <section>
+    <h2>An illustrative comparison, labelled as one</h2>
+    <p>The published aggregate for the 500-question suite is a move from
+    72% to 89% correct-and-source-supported answers, a 17 pp observed
+    delta. A 500-case suite's forward-looking unpaired MDE is
+    5.54 pp, so the observed move is about
+    3.07x that floor. This is a planning
+    comparison only: retrospective power does not establish that the
+    improvement was statistically significant, and the per-case paired
+    outcomes needed for that test are not in this repo and were not
+    reconstructed.</p>
+  </section>
+
+  <section>
+    <h2>Validation</h2>
+    <p>Power by exact enumeration vs an independent Monte Carlo code path
+    (40,000 reps):</p>
+    <table>
+      <tr><th>n</th><th>Exact</th><th>Monte Carlo</th><th>Abs diff</th></tr>
+      <tr><td>240</td><td>0.7243</td><td>0.7262</td><td>0.0019</td></tr><tr><td>48</td><td>0.7456</td><td>0.7473</td><td>0.0017</td></tr><tr><td>500</td><td>0.9413</td><td>0.9403</td><td>0.0010</td></tr>
+    </table>
+    <p>Synthetic suites with a known true delta, detected at the
+    predicted rate:</p>
+    <table>
+      <tr><th>Config</th><th>Predicted power</th><th>Empirical rejection rate</th></tr>
+      <tr><td>n=240, q=0.12, true delta +6pp</td><td>0.7243</td><td>0.702 (1000 reps)</td></tr><tr><td>n=500, q=0.10, true delta +5pp</td><td>0.9413</td><td>0.950 (1000 reps)</td></tr>
+    </table>
+    <p>Decision rule on 400 known-delta suites per scenario (n = 240,
+    MID 5 pp): ships 73% of true
+    +6 pp suites, holds 73% of true
+    -6 pp suites, and at a true delta of zero it ships
+    0.75% and holds
+    1.0% of the time, answering
+    insufficient-evidence for the rest. Full record: results/VALIDATION.md
+    in the repo. 15 pytest tests pass.</p>
+  </section>
+
+  <section>
+    <h2>Limitations, plainly</h2>
+    <ul>
+      <li>Paired power is driven by the discordance rate q. Where q is not
+      measured from a real paired corpus, EvalStats reports a scenario
+      range (5%, 10%, 15%) and labels it as such. A scenario figure is
+      never presented as a measured one.</li>
+      <li>Hash-locking a frozen suite proves the data did not change. It
+      does not prove the suite was never contaminated or tuned against.</li>
+      <li>Retrospective power does not establish significance. Only a test
+      on the paired outcomes does, and where those outcomes do not exist,
+      EvalStats does not invent them.</li>
+      <li>The SwapProof systems are deterministic rule-based simulators
+      over a frozen synthetic benchmark (the source repo's own honesty
+      note). The statistics are exact; the domain realism is the
+      benchmark's, not a live model's.</li>
+    </ul>
+  </section>
+</body>
+</html>
